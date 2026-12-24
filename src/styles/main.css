@@ -1,0 +1,91 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #233249;
+  background: #fff;
+  font: 13px/1.45 "Segoe UI", sans-serif;
+}
+main, .editor, aside {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+main { height: 100dvh }
+.close-panel { margin-left: auto; font-size: 20px; line-height: 1 }
+.line-break { flex-basis: 100%; height: 0 }
+.editor { flex: 1 }
+.bar, nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #dae1eb;
+  background: #f5f7fb;
+}
+.bar { flex-wrap: wrap }
+header.bar { background: white }
+strong {
+  font-size: 15px;
+  letter-spacing: -.4px;
+  margin-right: 12px;
+}
+strong::before { content: '{ } '; color: #126a63; font-family: monospace }
+button, select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+}
+select { border: 1px solid #c7d2df }
+button:hover:not(:disabled) { background: #e3eaf3; color: #152939 }
+button:focus-visible { outline: 2px solid #19746c }
+button:disabled { opacity: .5; cursor: default }
+.primary { background: #126a63; color: white }
+.active { color: #085e58; background: #d7f2eb }
+nav { overflow-x: auto; padding-block: 0; flex-shrink: 0 }
+nav > div { display: flex; white-space: nowrap; border-right: 1px solid #dae1eb }
+nav .active { background: white; box-shadow: inset 0 2px #126a63 }
+nav button:first-child, .path {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.panes { flex: 1; display: flex; min-height: 0 }
+aside { width: 36%; border-right: 1px solid #dae1eb }
+aside .bar { background: white }
+.tree, .code { overflow: auto; flex: 1; min-width: 0 }
+.tree { padding: 8px }
+.children { padding-left: 14px; border-left: 1px solid #e1e6ed }
+.row, .cm-editor .cm-content, .cm-editor .cm-gutters {
+  font: 13px/1.65 Consolas, monospace;
+}
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  white-space: pre;
+  padding: 2px 6px;
+  min-width: 100%;
+}
+.row b { color: #315d98; font-weight: normal }
+.row .string { color: #126a63 }
+.row .number { color: #a64010 }
+.row small { color: #6a788c }
+.cm-editor { height: 100% }
+.cm-editor.cm-focused { outline: none }
+.cm-editor .cm-selectionBackground { background: #d7e8fb !important }
+footer.bar { border-top: 1px solid #dae1eb; color: #126a63; overflow-wrap: anywhere }
+footer span { margin-right: auto }
+.error { color: #ac3e25 }
+.empty { margin: auto }
+@media (max-width: 739px) {
+  .panes { flex-direction: column }
+  aside { width: 100%; height: 45%; border-bottom: 1px solid #dae1eb }
+  .bar { padding: 4px; gap: 2px }
+  button { padding: 4px 6px }
+  .path { max-width: 140px }
+}
