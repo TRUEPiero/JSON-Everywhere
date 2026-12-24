@@ -1,0 +1,213 @@
+.workbench header button.active:hover {
+  background: #d7f2eb;
+  color: #085e58;
+}
+.workbench {
+  width: min(1060px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  max-width: 96vw;
+  padding: 0;
+  color: #243349;
+}
+.workbench > header {
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid #dfe5ec;
+  background: #f6f8fb;
+  padding: 10px 14px;
+  z-index: 1;
+}
+.workbench header button {
+  font-weight: 600;
+}
+.tool-content {
+  padding: 14px 18px 22px;
+}
+.tool-content label {
+  font-weight: 500;
+}
+.tool-content small {
+  color: #576983;
+}
+.tool-content input:not([type='checkbox']),
+.tool-content select {
+  max-width: 100%;
+  margin: 4px 0;
+}
+.tool-content textarea {
+  min-height: 170px;
+  padding: 12px;
+  background: #f9fbfe;
+  line-height: 1.55;
+  resize: vertical;
+  tab-size: 2;
+}
+.tool-content textarea.large {
+  min-height: 42vh;
+}
+.tool-line {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tool-line label {
+  margin: 0;
+  width: auto;
+}
+.tool-line input:not([type='checkbox']) {
+  width: 160px;
+  flex: 1;
+}
+.tool-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.tool-pair > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tool-pair textarea {
+  flex: 1;
+}
+.rules {
+  padding: 10px;
+  margin: 12px 0;
+  background: #f4f7fb;
+  border-radius: 8px;
+}
+.rules summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.totals {
+  margin: 10px 0;
+  gap: 14px;
+}
+.totals b:first-child {
+  color: #09715d;
+}
+.totals b:nth-child(2) {
+  color: #b43e2d;
+}
+.totals b:nth-child(3) {
+  color: #945811;
+}
+.difference {
+  border-top: 1px solid #dfe5ec;
+  padding: 9px 0;
+  overflow-wrap: anywhere;
+}
+.difference pre {
+  margin: 3px 0;
+  white-space: pre-wrap;
+}
+.workbench .error {
+  color: #a53626;
+  overflow-wrap: anywhere;
+}
+.difference .removed + .added {
+  margin-left: 8px;
+}
+.difference .added,
+.difference .removed {
+  padding: 2px 3px;
+  border-radius: 3px;
+}
+@media (max-width: 680px) {
+  .tool-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .tool-content {
+    padding: 14px;
+  }
+  .tool-content textarea {
+    min-height: 108px;
+  }
+  .workbench > header {
+    gap: 2px;
+    padding: 8px;
+  }
+  .workbench header button {
+    font-size: 12px;
+  }
+}
+.workbench > header button:not(.close-panel) {
+  min-height: 32px;
+}
+.workbench .primary {
+  padding: 7px 14px;
+  font-weight: 600;
+}
+.workbench .primary:hover:not(:disabled) {
+  color: white;
+  background: #085650;
+}
+.workbench label:has(input[type='checkbox']) {
+  cursor: pointer;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.workbench input[type='checkbox'] {
+  margin: 0;
+  accent-color: #126a63;
+}
+.comparison-options {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.comparison-options button {
+  color: #126a63;
+  background: #edf7f5;
+}
+.compare-tool .tool-pair label {
+  margin: 0;
+  font-weight: 600;
+  width: auto;
+  white-space: nowrap;
+}
+.second-source,
+.compare-tool .tool-pair > div > label {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  gap: 10px;
+}
+.second-source select {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+}
+.compare-tool .tool-pair textarea {
+  margin: 6px 0;
+}
+.compare-tool > .tool-line {
+  gap: 12px;
+}
+.compare-tool .rules {
+  margin-bottom: 0;
+}
+@media (max-width: 680px) {
+  .compare-tool .tool-pair > div > label {
+    min-height: 20px;
+  }
+  .workbench > header button:not(.close-panel) {
+    flex: 1;
+    padding-inline: 3px;
+  }
+}
+@media (max-width: 360px) {
+  .workbench > header {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+  }
+  .workbench > header .close-panel {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}
